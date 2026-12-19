@@ -25,11 +25,11 @@ jobs:
       - name: Configure target
         working-directory: openwrt
         run: |
-          cat > .config <<'EOF'
-CONFIG_TARGET_ramips=y
-CONFIG_TARGET_ramips_mt76x8=y
-CONFIG_TARGET_ramips_mt76x8_DEVICE_xiaomi_mi-router-4c=y
-EOF
+          printf '%s
+' \
+            'CONFIG_TARGET_ramips=y' \
+            'CONFIG_TARGET_ramips_mt76x8=y' \
+            'CONFIG_TARGET_ramips_mt76x8_DEVICE_xiaomi_mi-router-4c=y' > .config
           make defconfig
 
       - name: Apply driver patch
